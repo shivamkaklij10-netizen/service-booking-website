@@ -1,4 +1,4 @@
-const DATA_URL = "./practice-data.csv";
+const DATA_URL = "data/practice-data.csv";
 const REQUIRED = ["service_id","name","duration_min","price","available_slot"];
 let services = [];
 const grid = document.querySelector("#service-grid");
