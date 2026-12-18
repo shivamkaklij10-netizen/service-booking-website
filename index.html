@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and book fictional practice services in this responsive demo.">
+  <title>ServiceHub — Find a service</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#" aria-label="ServiceHub home"><span class="brand-mark" aria-hidden="true">S</span><span>service<span class="brand-accent">hub</span></span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-active" href="#services">Explore services</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+      <a class="nav-cta" href="#services">Book a service <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> SIMPLE BOOKING. MORE YOU-TIME.</p>
+          <h1>Good help.<br><span>Right on time.</span></h1>
+          <p class="hero-text">Discover a service that fits your day. Browse available appointments and book a slot in just a few clicks.</p>
+          <a class="primary-btn" href="#services">Explore services <span aria-hidden="true">→</span></a>
+          <div class="hero-proof"><span class="proof-icon" aria-hidden="true">✓</span> Easy booking <span class="proof-sep">·</span> Clear pricing <span class="proof-sep">·</span> Flexible slots</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a calendar and appointment card">
+          <div class="sun-orb"></div><div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+          <div class="calendar-card">
+            <div class="calendar-top"><span>YOUR DAY, SORTED</span><span class="calendar-dots">•••</span></div>
+            <div class="calendar-month">Choose your moment <span>↗</span></div>
+            <div class="calendar-days"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b></div>
+            <div class="calendar-dates"><i>12</i><i>13</i><i class="selected">14</i><i>15</i><i>16</i><i>17</i><i>18</i></div>
+            <div class="appointment"><span class="appointment-icon">✦</span><span><strong>It's a good day</strong><small>Your next booking starts here</small></span><span class="appointment-check">✓</span></div>
+          </div>
+          <div class="floating-tag"><span class="tag-check">✓</span> Your time matters</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">FIND YOUR FIT</p><h2>Services made simple<span>.</span></h2><p class="section-subtitle">Pick a service, check the details, and reserve an available slot.</p></div>
+          <div class="service-count" id="service-count" aria-live="polite">Loading services…</div>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search services</span><input id="search" type="search" placeholder="Search by service name or ID…" autocomplete="off"></label>
+          <label class="filter-label" for="slot-filter">Available time</label>
+          <select id="slot-filter"><option value="all">All time slots</option><option value="09:00">09:00</option><option value="11:00">11:00</option><option value="15:30">15:30</option></select>
+          <label class="filter-label" for="sort">Sort by</label>
+          <select id="sort"><option value="default">Recommended</option><option value="price-low">Price: low to high</option><option value="duration">Shortest duration</option></select>
+        </div>
+        <div id="service-grid" class="service-grid" aria-live="polite" aria-busy="true"></div>
+        <div id="empty-state" class="empty-state" hidden><div class="empty-icon">⌕</div><h3>No matching services</h3><p>Try another search or clear the time filter.</p><button class="text-button" id="clear-filters">Clear filters</button></div>
+        <p class="data-note">Practice catalogue · All service names and prices are fictional sample data.</p>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="container how-inner">
+        <div><p class="eyebrow">NO FUSS, JUST BOOKED</p><h2>Three steps.<br><span>One less thing to do.</span></h2></div>
+        <div class="steps">
+          <article><span class="step-number">01</span><h3>Find your service</h3><p>Browse the catalogue and choose what works for you.</p></article>
+          <article><span class="step-number">02</span><h3>Choose a slot</h3><p>Check the available time shown on each service card.</p></article>
+          <article><span class="step-number">03</span><h3>You're all set</h3><p>Review your selection in the demo booking confirmation.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand footer-brand" href="#"><span class="brand-mark">S</span><span>service<span class="brand-accent">hub</span></span></a><p>Fictional service booking demo · Built for responsive web practice</p><a href="#main">Back to top ↑</a></div></footer>
+
+  <dialog id="booking-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-card">
+      <button class="dialog-close" aria-label="Close booking dialog" value="cancel">×</button>
+      <div class="dialog-icon">✓</div><p class="eyebrow">DEMO BOOKING</p><h2 id="dialog-title">Review your service</h2>
+      <div id="booking-summary" class="booking-summary"></div>
+      <p class="dialog-note">This is a simulated booking. No payment or real reservation is created.</p>
+      <div class="dialog-actions"><button class="secondary-btn" value="cancel">Go back</button><button id="confirm-booking" class="primary-btn" value="confirm">Confirm demo booking</button></div>
+      <p id="booking-result" class="booking-result" role="status" hidden></p>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
